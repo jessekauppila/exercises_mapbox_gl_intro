@@ -5,40 +5,6 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 import type { FeatureCollection } from 'geojson';
 import skateParks from './data/Skateboard_Parks.json';
 
-const geojson: FeatureCollection = {
-  type: 'FeatureCollection',
-  features: [
-    {
-      type: 'Feature',
-      geometry: {
-        type: 'Point',
-        coordinates: [-75.6903, 45.4211],
-        //coordinates: [-122.4, 37.8],
-      },
-      properties: {
-        title: '915 Front Street, San Francisco, California',
-      },
-    },
-  ],
-};
-
-const geojson2: FeatureCollection = {
-  type: 'FeatureCollection',
-  features: [
-    {
-      type: 'Feature',
-      geometry: {
-        type: 'Point',
-        coordinates: [-75.6903, 45.4311],
-        //coordinates: [-122.4, 37.8],
-      },
-      properties: {
-        title: '915 Front Street, San Francisco, California',
-      },
-    },
-  ],
-};
-
 const layerStyle = {
   type: 'circle',
   paint: {
@@ -51,7 +17,7 @@ export default function Home() {
   const [viewport, setViewport] = useState({
     longitude: -75.6903,
     latitude: 45.4211,
-    zoom: 14,
+    zoom: 10,
   });
 
   return (
@@ -65,13 +31,13 @@ export default function Home() {
         mapStyle="mapbox://styles/mapbox/dark-v9"
       >
         <Source
-          id="3"
+          id="skateboardData"
           type="geojson"
           data={skateParks as FeatureCollection}
         >
           <Layer
             {...layerStyle}
-            id="skayeboard-parks"
+            id="skayeboardMarkers"
             paint={{ 'circle-radius': 8, 'circle-color': '#ff0000' }}
           />
         </Source>
