@@ -2,8 +2,8 @@
 import React, { useState } from 'react';
 import Map, { Source, Layer } from 'react-map-gl/mapbox';
 import 'mapbox-gl/dist/mapbox-gl.css';
-import type { CircleLayer } from 'mapbox-gl';
 import type { FeatureCollection } from 'geojson';
+import skateParks from './data/Skateboard_Parks.json';
 
 const geojson: FeatureCollection = {
   type: 'FeatureCollection',
@@ -22,8 +22,24 @@ const geojson: FeatureCollection = {
   ],
 };
 
+const geojson2: FeatureCollection = {
+  type: 'FeatureCollection',
+  features: [
+    {
+      type: 'Feature',
+      geometry: {
+        type: 'Point',
+        coordinates: [-75.6903, 45.4311],
+        //coordinates: [-122.4, 37.8],
+      },
+      properties: {
+        title: '915 Front Street, San Francisco, California',
+      },
+    },
+  ],
+};
+
 const layerStyle = {
-  id: 'point',
   type: 'circle',
   paint: {
     'circle-radius': 10,
@@ -48,8 +64,16 @@ export default function Home() {
         onMove={(evt) => setViewport(evt.viewState)}
         mapStyle="mapbox://styles/mapbox/dark-v9"
       >
-        <Source id="my-data" type="geojson" data={geojson}>
-          <Layer {...layerStyle} />
+        <Source
+          id="3"
+          type="geojson"
+          data={skateParks as FeatureCollection}
+        >
+          <Layer
+            {...layerStyle}
+            id="skayeboard-parks"
+            paint={{ 'circle-radius': 8, 'circle-color': '#ff0000' }}
+          />
         </Source>
       </Map>
     </div>
